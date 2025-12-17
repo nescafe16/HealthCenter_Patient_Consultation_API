@@ -1,0 +1,11 @@
+import mongoose from 'mongoose';
+
+const consultationSchema = new mongoose.Schema({
+  patientId: { type: mongoose.Schema.Types.ObjectId, ref: 'Patient', required: true },
+  doctor: String,
+  diagnosis: String,
+  date: { type: Date, default: Date.now }
+});
+
+const Consultation = mongoose.model('Consultation', consultationSchema);
+export default Consultation;
